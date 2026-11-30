@@ -1,451 +1,217 @@
-<div align="center"><img src="https://i.ibb.co/RQ28H2p/banner.png" alt="SATURO BOT V2 Banner"><h1>
-  <img src="./dashboard/images/logo-non-bg.png" width="24px">
-  SATURO BOT V2 — Enhanced Edition
-</h1><p>
-  <em>A feature-rich Facebook Messenger bot framework with a web dashboard, built on an unofficial Messenger API.</em>
-</p><p>
-  <img src="https://img.shields.io/badge/Node.js-22.x-brightgreen.svg?style=flat-square" alt="Node.js 22.x">
-  <img alt="version" src="https://img.shields.io/badge/dynamic/json?color=brightgreen&label=version&prefix=v&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Flazyanik%2FSATURO-BOT-V2%2Fmain%2Fpackage.json&style=flat-square">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-green?style=flat-square">
-  <img alt="platform" src="https://img.shields.io/badge/platform-Node.js%20%7C%20Docker-informational?style=flat-square">
-</p><p>
-  <sub>
-    Maintained fork of
-    <a href="https://github.com/ntkhang03/Goat-Bot-V2">Goat-Bot-V2</a>
-    by <b>NTKhang</b>.
-    <br>
-    <b>Modified & enhanced by
-    <a href="https://github.com/lazyanik">Anik Islam Sadik</a>
-    (@lazyanik) 🕊️</b>
-  </sub>
-</p><p>
-  <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=auto" width="70%">
-</p></div>📖 Overview
+<div align="center">
 
-SATURO BOT V2 — Enhanced Edition is a self-hosted Messenger chat-bot framework built around the Goat-Bot-V2 architecture.
+<img src="https://i.imgur.com/2Q4cx4R.jpeg" alt="Raven Ai logo" width="100">
 
-It connects through an unofficial Messenger API, provides a full command/event system, and includes a web dashboard with MongoDB/SQLite support for managing threads, users and runtime configuration.
+# ❄️ Raven Ai - Made by Toshiro Editz 
 
-This fork focuses on production readiness, stability, safer database handling, modern dependencies and useful quality-of-life features.
+[![Typing SVG](https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&pause=1000&center=true&vCenter=true&width=600&lines=Raven+Ai+GoatBot+V2;Updated+by+Toshiro+Editz)](https://git.io/typing-svg)
 
-<div align="center">"⚡ Modern" • "🛡️ Hardened" • "🚀 Fast" • "🎨 Customizable"
+**A self-hosted Facebook Messenger bot framework with a full web dashboard.**
 
-</div>---
+<p align="center"><img src="https://i.imgur.com/Tx00Be7.jpeg" alt="Raven Ai banner" width="600"></p>
 
-📚 Table of Contents
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520.x-brightgreen?style=flat-square)](https://nodejs.org)
+[![License: MIT (No Derivatives)](https://img.shields.io/badge/license-MIT%20(No%20Derivatives)-green?style=flat-square)](./LICENSE)
+[![Database](https://img.shields.io/badge/database-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)](#%EF%B8%8F-configuration-highlights-configjson)
+[![Powered by fca-toshiro](https://img.shields.io/badge/Powered%20by-fca--toshiro-1e90ff?style=flat-square)](https://www.npmjs.com/package/fca-toshiro)
 
-- ✨ "Enhanced Features" (#-enhanced-features-in-this-fork)
-- 🚧 "Requirements" (#-requirements)
-- 📦 "Installation" (#-installation)
-- ⚙️ "Configuration" (#️-configuration)
-- 🚀 "Running the Bot" (#-running-the-bot)
-- 💡 "How It Works" (#-how-it-works)
-- 🛠️ "Creating New Commands" (#️-creating-new-commands)
-- 🌐 "Supported Languages" (#-supported-languages)
-- 📌 "Common Problems" (#-common-problems)
-- ❌ "Do Not Use Unofficial Copies" (#-do-not-use-unofficial-copies)
-- 📸 "Screenshots" (#-screenshots)
-- 👥 "Credits" (#-credits)
-- 📜 "License & Project Rules" (#-license--project-rules)
-
----
-
-✨ Enhanced Features in This Fork
-
-🤖 New Bot Behaviours
-
-- xtreme-fca Integration — API layer powered by xtreme-fca, a hardened fork of the unofficial Messenger API with auto-reconnect and MQTT recovery.
-- 🎵 Music Search — Search songs by title or artist through the Messenger music catalog and send tracks directly into chat.
-- 😡 Reaction Unsend — React with a configured emoji to delete the bot's own message. Admin-gated by default.
-- 🔁 Reaction Mirror — Mirror configured emoji reactions from admins onto another user's message.
-- 💡 Command Suggestions — Typos such as "-holp" can return suggestions like "Did you mean -help?"
-- ⚡ NoPrefix Mode — Run commands without a prefix when enabled, with ignore lists and optional admin-only mode.
-- 🌐 User-Agent Pool — Multiple user agents are shipped in the configuration; a random one can be selected for each login.
-
-🧩 Modernised Foundation
-
-- Uses the xtreme-fca API layer.
-- Updated dependencies and removed unused packages.
-- Uses the native Canvas v3 package for image rendering.
-- Hardened login flow with cookie liveness pre-check.
-- Optional Google credentials support.
-- ".dev.*" files are used only when "NODE_ENV=development".
-- Reliable SQLite path override through "GOAT_DB_PATH".
-- SQLite busy-timeout support to reduce lock errors on network filesystems.
-- Includes "npm start", "npm run dev" and "npm run prod".
-- Native modules are rebuilt automatically through "postinstall".
-
-<div align="center">✨ ──────────── SATURO ENGINE ──────────── ✨
-
-</div>---
-
-🚧 Requirements
-
-- Node.js 22.x
-- Git
-- MongoDB (optional — SQLite is used otherwise)
-- Basic knowledge of JavaScript / Node.js
-- Basic understanding of the unofficial Messenger API
-
----
-
-📦 Installation
-
-1. Clone the Repository
-
-git clone https://github.com/lazyanik/SATURO-BOT-V2.git
-cd SATURO-BOT-V2
-
-2. Install Dependencies
-
-npm install
-
-3. Start the Bot
-
-npm start
-
-On first run, the bot will prompt for an account.
-
-You can provide one of the following through "account.txt":
-
-- Cookie string / Netscape cookie file
-- JSON app-state / cookie array
-- "EAAAA…" access token
-- Email + password pair through "config.json"
-
-📘 A step-by-step installation guide is available in "STEP_INSTALL.md".
-
----
-
-⚙️ Configuration
-
-All main settings are stored in:
-
-config.json
-
-Common Configuration Keys
-
-Key| Purpose
-"prefix"| Command prefix, default "-"
-"language"| Bot language: "en" or "vi"
-"nickNameBot"| Bot display name
-"adminBot"| Bot-admin user IDs
-"dashBoard"| Dashboard enable/port/session configuration
-"dashBoard.sessionSecret"| Persistent dashboard session secret
-"serverUptime.socket.verifyToken"| Socket.io uptime server authentication
-"commandSuggestion"| Command typo suggestions
-"noPrefix"| Prefix-free command settings
-"reactUnsend"| Delete bot messages through reactions
-"reactMirror"| Reaction mirror settings
-"facebookAccount.userAgents"| User-agent pool
-"optionsFca.randomUserAgent"| Random user-agent per login
-"optionsFca.autoReconnect"| Automatic MQTT reconnect
-
-«Tip: New configuration keys are merged with safe defaults during startup, so updating an older "config.json" should not normally break the bot.»
-
----
-
-🚀 Running the Bot
-
-Available Scripts
-
-npm start
-npm run dev
-npm run prod
-
-Environment Variables
-
-Variable| Effect
-"NODE_ENV"| Enables ".dev.*" configuration files in development mode
-"GOAT_DB_PATH"| Overrides the SQLite database path
-
-When:
-
-"dashBoard": {
-  "enable": true
-}
-
-the web dashboard is served on the configured port, 3001 by default.
-
-Dashboard sessions are stored under:
-
-database/data/sessions/
-
-The file-backed session system avoids the previous in-memory session store and automatically cleans expired sessions according to the 7-day cookie lifetime.
-
----
-
-💡 How It Works
-
-SATURO BOT uses the unofficial Messenger API to send and receive events.
-
-When an event arrives, it is dispatched to the appropriate handler, which resolves commands and executes them according to permissions, cooldowns and configuration.
-
-Event Types
-
-"onStart" — Runs when a user invokes a command.
-
-- Detects prefix / no-prefix commands
-- Checks bans
-- Checks permissions
-- Checks cooldowns
-- Executes and logs the command
-
-"onChat" — Runs on normal incoming messages.
-
-"onFirstChat" — Runs when a thread is seen for the first time since startup.
-
-"onReaction" — Handles reactions registered through "GoatBot.onReaction".
-
-global.GoatBot.onReaction.set(msg.messageID, {
-  messageID: msg.messageID,
-  commandName
-});
-
-"onReply" — Handles replies registered through "GoatBot.onReply".
-
-"onEvent" — Handles system events such as:
-
-- Join
-- Leave
-- Admin changes
-- Other thread events
-
-"handlerEvent" — Loads and executes event commands from:
-
-scripts/events/
-
----
-
-🛠️ Creating New Commands
-
-Commands are stored inside:
-
-scripts/cmds/
-
-and loaded automatically.
-
-Minimal Command Example
-
-module.exports = {
-  config: {
-    name: "hello",
-    version: "1.0",
-    author: "Your Name",
-    countDown: 5,
-    role: 0,
-    description: {
-      en: "say hello"
-    },
-    category: "fun",
-    guide: {
-      en: "{pn} <name>"
-    }
-  },
-
-  langs: {
-    en: {
-      reply: "Hello, %1!"
-    }
-  },
-
-  onStart: async function ({ args, message, getLang }) {
-    return message.reply(
-      getLang("reply", args[0] || "world")
-    );
-  }
-};
-
-Permission Roles
-
-Role| Access
-"0"| Everyone
-"1"| Group administrators
-"2"| Bot administrators
-
-Add localized strings under the appropriate "langs" section.
-
-📘 Full reference: "DOCS.md"
-
----
-
-🌐 Supported Languages
-
-- [x] 🇬🇧 English — "en"
-- [x] 🇻🇳 Vietnamese — "vi"
-
-Set the language inside "config.json".
-
-Language files can be customized under:
-
-languages/
-languages/cmds/
-languages/events/
-
----
-
-📌 Common Problems
-
-<details>
-<summary>📌 Error 400: redirect_uri_mismatch</summary><br><img src="https://i.ibb.co/6Fbjd4r/image.png" width="250px">1. Enable the Google Drive API.
-2. Add "https://developers.google.com/oauthplayground" to Authorized Redirect URIs.
-3. Select:
-   - "https://www.googleapis.com/auth/drive"
-   - "https://mail.google.com/"
-
-Tutorial:
-
-https://youtu.be/nTIT8OQeRnY?t=347
-
-</details><details>
-<summary>📌 Error for site owners: Invalid domain for site key</summary><br><img src="https://i.ibb.co/2gZttY7/image.png" width="250px">1. Open the Google reCAPTCHA admin panel.
-2. Add "repl.co" to the domain list for reCAPTCHA v2.
-
-Tutorial:
-
-https://youtu.be/nTIT8OQeRnY?t=698
-
-</details><details>
-<summary>📌 GaxiosError: invalid_grant / unauthorized_client</summary><br><img src="https://i.ibb.co/n7w9TkH/image.png" width="250px"><img src="https://i.ibb.co/XFKKY9c/image.png" width="250px"><img src="https://i.ibb.co/f4mc5Dp/image.png" width="250px">If the Google project is not published, the refresh token can expire after one week and may need to be regenerated.
-
-Tutorial:
-
-https://youtu.be/nTIT8OQeRnY?t=445
-
-</details><details>
-<summary>📌 GaxiosError: invalid_client</summary><br><img src="https://i.ibb.co/st3W6v4/Pics-Art-01-01-09-10-49.jpg" width="250px">Check that the Google project's "client_id" was entered correctly.
-
-Tutorial:
-
-https://youtu.be/nTIT8OQeRnY?t=509
-
-</details><details>
-<summary>📌 Error 403: access_denied</summary><br><img src="https://i.ibb.co/dtr5x3/image.png" width="250px">If the Google project is not published, only approved accounts added to the project can use it.
-
-Tutorial:
-
-https://youtu.be/nTIT8OQeRnY?t=438
-
-</details>---
-
-❌ Do Not Use Unofficial Copies
-
-Using unknown source code can expose your device and accounts to malware.
-
-The upstream project is published at:
-
-https://github.com/ntkhang03/Goat-Bot-V2
-
-This enhanced fork is available at:
-
-https://github.com/lazyanik/SATURO-BOT-V2
-
-Copies hosted elsewhere, or re-uploads that remove author credits, are unsupported by this project.
-
----
-
-📸 Screenshots
-
-🤖 Bot
-
-<details>
-<summary>🏆 Rank System</summary><p>
-<img src="https://i.ibb.co/d0JDJxF/rank.png" width="399px">
-<img src="https://i.ibb.co/WgZzthH/rankup.png" width="399px">
-<img src="https://i.ibb.co/hLTThLW/customrankcard.png" width="399px">
-</p></details><details>
-<summary>🌤️ Weather</summary><p>
-<img src="https://i.ibb.co/2FwWVLv/weather.png" width="399px">
-</p></details><details>
-<summary>👋 Join / Leave Notifications</summary><p>
-<img src="https://i.ibb.co/Jsb5Jxf/wcgb.png" width="399px">
-</p></details><details>
-<summary>🎨 Openjourney</summary><p>
-<img src="https://i.ibb.co/XJfwj1X/Screenshot-2023-05-09-22-43-58-630-com-facebook-orca.jpg" width="399px">
-</p></details><details>
-<summary>🤖 GPT</summary><p>
-<img src="https://i.ibb.co/D4wRbM3/Screenshot-2023-05-09-22-47-48-037-com-facebook-orca.jpg" width="399px">
-<img src="https://i.ibb.co/z8HqPkH/Screenshot-2023-05-09-22-47-53-737-com-facebook-orca.jpg" width="399px">
-<img src="https://i.ibb.co/19mZQpR/Screenshot-2023-05-09-22-48-02-516-com-facebook-orca.jpg" width="399px">
-</p></details>🌐 Dashboard
-
-<details>
-<summary>🏠 Home</summary><p>
-<img src="https://i.postimg.cc/GtwP4Cqm/Screenshot-2023-12-23-105357.png" width="399px">
-<img src="https://i.postimg.cc/MTjbZT0L/Screenshot-2023-12-23-105554.png" width="399px">
-</p></details><details>
-<summary>📊 Stats</summary><p>
-<img src="https://i.postimg.cc/QtXt98B7/image.png" width="399px">
-</p></details><details>
-<summary>🔐 Login / Register</summary><p>
-<img src="https://i.postimg.cc/Jh05gKsM/Screenshot-2023-12-23-105743.png" width="399px">
-<img src="https://i.postimg.cc/j5nM9K8m/Screenshot-2023-12-23-105748.png" width="399px">
-</p></details><details>
-<summary>🧵 Thread Management</summary><p>
-<img src="https://i.postimg.cc/RF237v1Z/Screenshot-2023-12-23-105913.png" width="399px">
-</p></details><details>
-<summary>⚙️ Custom On / Off</summary><p>
-<img src="https://i.ibb.co/McDRhmX/image.png" width="399px">
-</p></details><details>
-<summary>💬 Custom Welcome / Leave Messages</summary><p>
-<img src="https://i.ibb.co/6ZrQqc1/image.png" width="399px">
-<img src="https://i.ibb.co/G53JsXm/image.png" width="399px">
-</p></details>---
-
-👥 Credits
-
-Original Author
-
-NTKhang ("@ntkhang03") — Creator of Goat-Bot-V2.
-
-Modified & Enhanced By
-
-Anik Islam Sadik ("@lazyanik") 🕊️
-
-Modernised dependency stack, hardened login flow, database improvements and additional features.
-
-Messenger API Layer
-
-xtreme-fca by "@lazyanik"
-
-Bot Name
-
-SATURO BOT V2
-
----
-
-📜 License & Project Rules
-
-This project retains the MIT license information from the original project.
-
-Project Rules
-
-If you use or modify this project, please keep the original author and developer credits visible.
-
-- Do not claim the source code as your own.
-- Do not remove or intentionally hide author credits.
-- Do not redistribute modified copies while falsely presenting them as the official repository.
-- Do not use the SATURO BOT branding to impersonate the official project.
-- Respect the original project's license and attribution requirements.
-
-«Important: The MIT license itself permits broad reuse, modification and redistribution. The project-specific requests above should therefore be treated as attribution/branding guidelines unless a separate legally enforceable license replaces MIT.»
-
----
-
-<div align="center"><img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&text=SATURO%20BOT%20V2&fontSize=30&fontAlignY=70&animation=twinkling">🕊️✨ SATURO BOT V2 ✨🕊️
-
-Developed & Enhanced with ❤️ by Anik Islam Sadik
-
-"🚀 Built with passion" • "⚡ Made for performance" • "💻 Crafted for developers"
-
-🌐 Repository: "lazyanik/SATURO-BOT-V2"
-
-⭐ If you find this project useful, consider giving it a star!
-
-💙 Thank you for using SATURO BOT V2
-
-🔥 Keep coding • Keep creating • Keep improving 🔥
-
-<br>© Anik Islam Sadik — SATURO BOT V2
+*216+ chat commands, 10 background events, and a no-login-hassle admin dashboard —*
+*originally forked from [Goat-Bot-V2](https://github.com/ntkhang03/Goat-Bot-V2) by **NTKhang**,*
+*rebuilt and maintained by **Toshiro Editz**.*
 
 </div>
+
+---
+
+## 📚 Table of Contents
+
+- [Features](#-features)
+- [Dashboard](#️-dashboard)
+- [Commands](#-commands)
+- [Requirements](#-requirements)
+- [Installation](#-installation)
+- [Configuration highlights](#️-configuration-highlights-configjson)
+- [Project structure](#-project-structure)
+- [Troubleshooting](#-troubleshooting)
+- [Credits](#-credits)
+
+---
+
+## ✨ Features
+
+- **216 chat commands** (`scripts/cmds/`) — games, downloaders (TikTok,
+  YouTube, Pinterest, etc.), image/canvas effects, AI chat & image generation,
+  moderation, economy/rank system, and more.
+- **10 background events** (`scripts/events/`) — welcome/leave messages,
+  auto thread-info updates, premium-expiry checks, warning system, bot logs,
+  and others.
+- **Role & permission system** — admin (role 2), premium (role 3), developer
+  (role 4), with per-command role gating, cooldowns, and spam protection
+  (auto-ban on command flooding).
+- **Rank / level system** — global XP, configurable `deltaNext` curve, and a
+  per-thread custom rank-up message with a live leaderboard.
+- **Welcome / Leave messages** — per-thread custom text with
+  `{userName}`/`{threadName}`/`{memberCount}` variables, editable with a
+  live preview straight from the dashboard.
+- **Anti-suspension & health monitoring** built into the login flow
+  (`fca-toshiro`'s warmup mode + circuit breaker).
+- **Multi-account support** — automatically switches between multiple
+  Facebook accounts (`account.txt`, `account2.txt`, …) on login failure/cooldown.
+- **MongoDB-backed** thread/user data (SQLite and JSON are also supported,
+  see `config.json → database.type`).
+- **Full web dashboard** — no separate login system to manage; a single
+  shared password gates everything.
+
+---
+
+## 🖥️ Dashboard
+
+Plain HTML/CSS/JS, served from `dashboard/public/`, gated by one password
+(no accounts, no database for auth):
+
+| Page | What it does |
+|---|---|
+| **Dashboard home** | Bot status (running/stopped, uptime, thread/user counts), dynamic branding from your bot's name, and **Restart / Stop / Start** controls. |
+| **Threads** | Browse every thread the bot knows about, open one to edit its **Welcome**, **Leave**, and **Rankup** messages — each with a live preview and a global leaderboard on the Rankup tab. |
+| **Commands** | View and edit the source of any file in `scripts/cmds/` or `scripts/events/` directly in the browser. |
+| **Files** | A general file manager over the whole project — browse, edit, rename, delete (soft-deletes to a trash folder), upload, download. Off by default — enable in `config.json`. |
+| **Logs** | Live console output streamed in real time (Server-Sent Events). |
+
+- **Restart** = the whole bot process restarts (`process.exit(2)`, caught by
+  `index.js`'s supervisor loop), so any file you just edited takes effect.
+- **Stop / Start** only pauses/resumes the Facebook connection — the
+  dashboard itself stays reachable either way.
+
+---
+
+## 🧩 Commands
+
+216 commands across `scripts/cmds/`, grouped by category — a few highlights:
+
+| Category | Examples |
+|---|---|
+| Fun & Social | `bonk`, `slap`, `gay`, `horny`, `clown`, `patrick`, `burn`, `rip2` (canvas/meme generators) |
+| AI & Image Generation | Gemini chat, GPT image, Midjourney-style image gen, AI music |
+| Anime & Media | AMV search, TikTok/Pinterest search & download |
+| Economy & Rank | `rank`, `setrankup`, money/level system with premium shop discounts |
+| Owner / Admin | Bot configuration, bans, broadcast, backup/restore to Mongo/SQLite |
+| Utility / Tools | Misc helper and system commands |
+
+Run `help` in Messenger (with your configured prefix) for the full, live list —
+or browse/edit them straight from the dashboard's **Commands** page.
+
+---
+
+## 📦 Requirements
+
+- Node.js ≥ 20.x, npm ≥ 7.0.0
+- A MongoDB database (Atlas free tier works fine) — or switch
+  `config.json → database.type` to `"sqlite"` or `"json"`
+- A Facebook account to run the bot with (cookies, not email/password, is the
+  recommended login method)
+
+## 🚀 Installation
+
+```bash
+git clone <your-repo-url>
+cd <project-folder>
+npm install
+```
+
+1. **Facebook login** — install the [Cookie-Editor](https://cookie-editor.com/)
+   browser extension, log into facebook.com with the account you want the bot
+   to use, click the extension → **Export** → **Export as JSON**, then paste
+   that into `account.txt` in the project root.
+2. **Database** — put your MongoDB URI in `config.json → database.uriMongodb`
+   (or switch `database.type` to `"sqlite"`/`"json"` if you don't want Mongo).
+3. **Dashboard password** — set `config.json → dashBoard.password` to
+   something only you know; this is the only thing gating the whole dashboard
+   (including the file manager, if you enable it).
+4. **Bot identity** — set `config.json → nickNameBot` (this name also drives
+   the dashboard's title, e.g. *"ToshiroBot Dashboard"*) and
+   `config.json → prefix` (the command prefix, default `,`).
+5. **Admins** — add your own Facebook user ID to `config.json → adminBot`.
+
+```bash
+npm start
+```
+
+The dashboard prints its URL to the console on startup (check
+`config.json → dashBoard.port`, default `5000`).
+
+> ⚠️ **Deploying to a server (Railway, VPS, etc.)?** See
+> [Troubleshooting](#-troubleshooting) below — Facebook often blocks
+> logins from a new datacenter IP even with valid cookies.
+
+---
+
+## ⚙️ Configuration highlights (`config.json`)
+
+| Key | What it's for |
+|---|---|
+| `nickNameBot` | Bot's display name — also drives the dashboard's title. |
+| `prefix` / `noPrefix` | Command prefix, and whether admins/devs can skip it. |
+| `adminBot` / `premiumUsers` / `devUsers` | Role lists (role 2 / 3 / 4). |
+| `database` | `type`: `mongodb` \| `sqlite` \| `json`, plus the Mongo URI. |
+| `dashBoard` | `enable`, `password`, `port`, `fileManager.enable`. |
+| `spamProtection` | Auto-ban thresholds for command flooding. |
+| `restartListenMqtt` | Periodic MQTT-listener restart interval. |
+| `autoUptime` | Self-ping loop so free-tier hosts don't sleep. |
+| `optionsFca` | Options passed straight to `fca-toshiro` (stealth mode, request throttling, persona, etc). |
+| `facebookAccount.proxy` | Route the Facebook connection through a proxy — see Troubleshooting. |
+
+See each section's own `notes` field inside `config.json` for the full detail —
+every block has an inline explanation.
+
+---
+
+## 📁 Project structure
+
+```
+.
+├── Goat.js                 # The actual bot process (spawned by index.js)
+├── index.js                # Supervisor — spawns/respawns Goat.js on exit
+├── bot/                    # Login flow, event handlers, custom startup hooks
+├── dashboard/               # Express app + API routes + public/ frontend
+├── database/                # DB controllers (threads/users/global/dashboard)
+├── scripts/
+│   ├── cmds/                # 216 chat commands
+│   └── events/              # 10 background events
+├── func/                    # Shared helpers (spam tracker, cooldowns, analytics)
+├── languages/                # i18n strings
+└── config.json / configCommands.json
+```
+
+---
+
+## 🛠 Troubleshooting
+
+**"Error retrieving userID... blocked by Facebook for logging in from an
+unknown location"** — this isn't a bug in the bot, it's Facebook's anti-bot
+protection. It happens when your `account.txt` cookie was exported from one
+location (e.g. your phone) and the bot is then run from a totally different
+one (e.g. a cloud server's datacenter IP). Fixes, in order of reliability:
+
+1. Set `config.json → facebookAccount.proxy` to a **residential/mobile**
+   proxy (not a datacenter one) near where the cookie was originally created.
+2. If it still fails, the account may need a one-time human checkpoint: log
+   into facebook.com from a real browser, clear any "is this you?" prompt,
+   then export fresh cookies and try again.
+3. Avoid switching the account's login location back and forth repeatedly —
+   each switch looks more suspicious to Facebook than the last.
+
+**Dashboard shows "file manager is turned off"** — enable it with
+`config.json → dashBoard.fileManager.enable: true`.
+
+**Edited a command/file from the dashboard but nothing changed** — edits to
+`scripts/cmds/`/`scripts/events/`/any other file only take effect after you
+hit **Restart** on the dashboard's home page (a fresh Node process is what
+actually re-reads the files).
+
+---
+
+## 🙏 Credits
+
+- Original framework: [Goat-Bot-V2](https://github.com/ntkhang03/Goat-Bot-V2) by **NTKhang**
+- Facebook API: [`fca-toshiro`](https://www.npmjs.com/package/fca-toshiro)
+- Maintained & rebuilt by: **Toshiro Editz** ⚡
