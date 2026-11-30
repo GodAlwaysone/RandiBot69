@@ -1,5 +1,4 @@
 node_modules/
-account*.txt
 .session_secret
 .file-backups/
 .file-trash/
