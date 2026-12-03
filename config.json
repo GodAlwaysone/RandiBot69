@@ -12,31 +12,29 @@
   "antiInbox": false,
   "language": "en",
   "notesLanguage": "change to your language with ISO 639-1 code, available languages: vi (Vietnamese), en (English)",
-  "nickNameBot": "Raven Ai 🐊",
-  "prefix": ",",
+  "nickNameBot": "SexyLuxy69 💋🥵",
+  "prefix": "+",
   "noPrefix": true,
   "noPrefixNotes": "When true, Bot Admins (role 2) and Developers (role 4) can run commands without the prefix",
   "adminOnly": {
-    "enable": true,
+    "enable": false,
     "ignoreCommand": []
   },
   "adminBot": [
-    "61553004827618",
-    "61553004827618"
+    "61593842032751"
   ],
   "premiumUsers": [
-    "61590594545013"
+    "61593842032751"
   ],
   "devUsers": [
-    "61553004827618",
-    "61553004827618"
+    "61593842032751"
   ],
   "notes_premiumUsers": "List of user IDs with premium access (role 3)",
   "notes_devUsers": "List of developer IDs with full access (role 4)",
   "whiteListMode": {
     "enable": false,
     "whiteListIds": [
-      "61590594545013"
+      "61593842032751"
     ],
     "notes": "if you enable this feature, only the ids in the whiteListIds list can use the bot"
   },
@@ -47,8 +45,8 @@
     "how_it_work": "if you enable both whiteListMode and whiteListModeThread, the system will check if the user is in whiteListIds, then check if the thread is in whiteListThreadIds, if one of the conditions is true, the user can use the bot"
   },
   "database": {
-    "type": "mongodb",
-    "uriMongodb": "mongodb+srv://65tu2flpmm_db_user:RPaxeqAxznUHUrfa@raven.kbp1g1u.mongodb.net/AETHORION?retryWrites=true&w=majority&appName=raven",
+    "type": "sqlite",
+    "uriMongodb": "",
     "autoSyncWhenStart": false,
     "autoRefreshThreadInfoFirstTime": true,
     "notes": "(1) type selects 'json' or 'sqlite' or 'mongodb'. If you choose mongodb, enter uri connect mongodb in the uriMongodb section, instructions to get uri connect mongodb at: https://youtu.be/z1f9urHW5xY. I recommend using 'mongodb' or 'sqlite', json is not recommended because it is not stable. (2) when you set autoSyncWhenStart to true, the bot will automatically synchronize the data in the database when starting the bot, this will make the bot start slower. (3) when you set autoRefreshThreadInfoFirstTime to true, the bot will automatically refresh the thread information when get first message from the thread since starting the bot"
@@ -56,9 +54,8 @@
   "timeZone": "Asia/Dhaka",
   "dashBoard": {
     "enable": true,
-    "password": "changeme123",
-    "port": 5000,
-    "fileManager": { "enable": true }
+    "expireVerifyCode": 300000,
+    "port": 5000
   },
   "serverUptime": {
     "enable": false,
@@ -136,14 +133,13 @@
     "presence": false
   },
   "typingIndicator": {
-    "enable": false,
+    "enable": true,
     "duration": 2000,
     "notes": "Shows typing indicator before sending messages. duration is in milliseconds (1000 = 1 second). Set enable to false to disable."
   },
   "optionsFca": {
     "online": true,
-    "autoListen": false,
-    "selfListen": false,
+    "selfListen": true,
     "selfListenEvent": true,
     "listenEvents": true,
     "listenTyping": true,
@@ -152,7 +148,7 @@
     "autoMarkRead": true,
     "autoReconnect": true,
     "forceLogin": true,
-    "simulateTyping": false,
+    "simulateTyping": true,
     "randomUserAgent": false,
     "persona": "desktop",
     "stealthMode": true,
@@ -160,6 +156,6 @@
     "maxRequestsPerMinute": 50,
     "requestCooldownMs": 60000,
     "errorCacheTtlMs": 300000,
-    "notes": "fca-toshiro npm see for more options"
+    "notes": "@lazyneoaz/metachat options — see node_modules/@lazyneoaz/metachat/README.md for full documentation"
   }
 }
