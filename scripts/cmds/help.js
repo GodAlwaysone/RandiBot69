@@ -76,7 +76,7 @@ module.exports = {
         ].length;
 
         let msg =
-          `✨ [ RAVEN - HELP MENU ] ✨\n\n`;
+          `✨ [ Sexy Luxy69🥵💋 - HELP MENU ] ✨\n\n`;
 
         for (const category of sortedCategories) {
           const cmds = categories[category];
@@ -90,7 +90,7 @@ module.exports = {
         msg += `├‣ Total Commands: ${totalCommands}\n`;
         msg += `├‣ Categories: ${sortedCategories.length}\n`;
         msg += `├‣ Prefix: ${prefix}\n`;
-        msg += `├‣ Admin: Toshiro Editz\n`;
+        msg += `├‣ Admin: Freeza San\n`;
         msg += `╰‣ Type ${prefix}help <command> for details`;
 
         return sendHelp(msg);
